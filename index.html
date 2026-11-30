@@ -55,9 +55,8 @@ button.program:active{background:#ECEFF6}
 .program .info{position:absolute;top:0;right:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
 .hr{height:1px;background:var(--line)}
 .pad-h{padding:0 16px}
-.block{display:flex;align-items:center;gap:12px;margin:8px 16px 0;padding:12px 52px 12px 16px;min-height:44px;background:var(--negative-ov);border-radius:16px;position:relative}
+.block{display:flex;align-items:center;gap:12px;margin:8px 16px 0;padding:12px 16px;min-height:44px;background:var(--negative-ov);border-radius:16px;position:relative}
 .block>div{flex:1}
-.block .iconbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
 .block b{display:block;font-size:16px;line-height:20px;font-weight:600}
 .block span{display:block;font-size:14px;line-height:20px;color:rgba(34,38,59,.6);margin-top:4px}
 .renew{display:flex;align-items:center;gap:12px;padding:12px 16px 16px}
@@ -72,7 +71,6 @@ button.program:active{background:#ECEFF6}
 .cards{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
 .card{background:#fff;border:1px solid rgba(52,64,121,.14);border-radius:16px;box-shadow:0 6px 10px -4px rgba(34,38,59,.1);overflow:hidden}
 .card-main{display:block;width:100%;border:0;background:none;text-align:left;padding:0}
-.card-main:active{background:rgba(34,38,59,.04)}
 .card-top{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px}
 .ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-ov);display:flex;align-items:center;justify-content:center}
 .card-name{flex:1;font-size:16px;line-height:24px;font-weight:600}
@@ -82,13 +80,13 @@ button.program:active{background:#ECEFF6}
 .card-free.paid{color:var(--ink)}
 .card-desc{padding:0 16px 12px;font-size:14px;line-height:20px;color:var(--muted)}
 .foot{border-top:1px solid rgba(34,38,59,.1);padding:12px 16px;background:#fff}
-.foot-row{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
-.foot-row b{flex:1;font-weight:500;display:flex;align-items:center}
+.foot-row{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:20px}
+.foot-row b{flex:1;min-width:0;font-weight:500}
 .foot-row span{color:var(--muted);text-align:right}
-.foot-row b.foot-price{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:var(--accent-ov);font-size:12px;line-height:16px;font-weight:500;color:var(--accent)}
+.foot-row b.foot-price{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:var(--accent-ov);font-size:12px;line-height:16px;font-weight:500;color:var(--accent);white-space:nowrap}
 .foot-row b span.dsc{display:inline-flex;align-items:center;gap:4px;margin-left:4px;line-height:20px;font-weight:400;text-align:left;color:rgba(34,38,59,.6)}
 .dsc i{flex:0 0 4px;width:4px;height:4px;border-radius:2px;background:rgba(34,38,59,.4)}
-.foot-row b.foot-free{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:var(--accent-ov);font-size:12px;line-height:16px;font-weight:500;color:var(--accent)}
+.foot-row b.foot-free{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:var(--accent-ov);font-size:12px;line-height:16px;font-weight:500;color:var(--accent);white-space:nowrap}
 .foot.lim{display:flex;flex-direction:column;gap:8px;padding:12px 16px}
 .foot.lim.compact{gap:4px}
 .ownrow{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:400;color:rgba(34,38,59,.6)}
@@ -102,7 +100,6 @@ button.program:active{background:#ECEFF6}
 .pool-list{display:flex;flex-direction:column}
 .pool-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;border:0;border-top:1px solid rgba(34,38,59,.1);background:#fff;text-align:left}
 .pool-item:first-child{border-top:0}
-.pool-item:active{background:rgba(34,38,59,.04)}
 .pool-sub{font-size:12px;line-height:16px;color:var(--muted);margin-top:1px}
 .pool-item .foot-price{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:var(--accent-ov);font-size:12px;line-height:16px;font-weight:500;color:var(--accent)}
 
@@ -278,7 +275,7 @@ body.clean .panel,body.clean .fab,body.clean .drawer-scrim{display:none!importan
   <aside class="panel" id="panel" aria-label="Состояния прототипа">
     <button class="drawer-close" data-act="drawer" aria-label="Закрыть панель сценариев"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22263B" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2>Состояния прототипа</h2>
-    <p class="lead">Выберите тип подписки — внутри откроются доступные для него варианты и ограничения. Телефон кликабелен: карточки, ⓘ, поп-апы.</p>
+    <p class="lead">Выберите тип подписки — внутри откроются доступные для него варианты и ограничения.</p>
     <div id="controls"></div>
     <button class="copy" id="copy" type="button">Скопировать ссылку на это состояние</button>
     <div style="margin-top:12px;text-align:center"><a href="popup-media-spec.html" style="font-size:12px;line-height:16px;color:var(--muted);text-decoration:none">Спецификация медиа в поп-апе →</a></div>
@@ -311,7 +308,21 @@ const SPECS=[
 ];
 const FREE_IDS=['psy','coach','ther'];
 const DISC_MAP={psy:10,coach:25,ther:0,law:10,fin:20,nut:0};
-const DISC_ONLY={psy:10,coach:25,ther:20,law:10,fin:20,nut:0};
+/* Сценарий «Скидки и спеццены» (включая лимитированные скидки в %, в ₽ и фикс-цену) */
+const BENEFIT_ONLY_SEP={
+  psy:{badge:'−20%',left:4,total:5,renew:'Обновится 1 ноября',pool:null},
+  coach:{badge:'−1\u202F000\u202F₽',left:7,total:10,renew:'Обновится 1 ноября',pool:null},
+  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На весь срок подписки',pool:null},
+  law:{badge:'−10%',left:null,total:null,renew:null,pool:null},
+  fin:{badge:'−1\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
+};
+const BENEFIT_ONLY_POOL={
+  psy:{badge:'−20%',left:4,total:5,renew:'Обновится 1 ноября',pool:'disc-main'},
+  coach:{badge:'−20%',left:4,total:5,renew:'Обновится 1 ноября',pool:'disc-main'},
+  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На весь срок подписки',pool:null},
+  law:{badge:'−10%',left:null,total:null,renew:null,pool:null},
+  fin:{badge:'−1\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
+};
 const PERS_SEP={psy:{left:2,total:3},coach:{left:1,total:2},ther:{left:1,total:2}};
 const DEFAULT={type:'corp',pool:1,disc:1,out:0,block:'none',screen:'ok'};
 /* старые короткие ссылки (#01..#12, #s04, #x01 …) продолжают работать */
@@ -343,8 +354,13 @@ function normalize(){
   if(!hasLimits()) S.out=0;
 }
 function calc(spec){
+  if(S.type==='disc'){
+    const map=S.pool?BENEFIT_ONLY_POOL:BENEFIT_ONLY_SEP;
+    const ben=map[spec.id]||null;
+    return {spec,lim:null,unlim:false,disc:0,benefit:ben,paid:spec.full,left:ben&&ben.left!=null?ben.left:0,blocked:false,free:false,hasAny:!!ben};
+  }
   const inFree=FREE_IDS.includes(spec.id);
-  const disc=S.type==='disc'?DISC_ONLY[spec.id]:(S.disc?DISC_MAP[spec.id]:0);
+  const disc=S.disc?DISC_MAP[spec.id]:0;
   const paid=Math.round(spec.full*(100-disc)/100);
   let lim=null, unlim=false;
   if(inFree&&(S.type==='corp'||S.type==='pers')){
@@ -357,10 +373,12 @@ function calc(spec){
   const hasFree=!!lim||unlim;
   const blocked=hasFree&&S.block!=='none';
   const free=hasFree&&!blocked&&(unlim||left>0);
-  return {spec,lim,unlim,disc,paid,left,blocked,free,price:free?0:paid};
+  const hasAny=hasFree||disc>0;
+  return {spec,lim,unlim,disc,benefit:null,paid,left,blocked,free,hasAny};
 }
 function list(){
-  const rows=SPECS.map(calc);
+  /* Белый список: специальности без бесплатных сессий и без скидки/спеццены не показываем */
+  const rows=SPECS.map(calc).filter(r=>r.hasAny);
   return rows.filter(r=>r.free).concat(rows.filter(r=>!r.free));
 }
 
@@ -377,45 +395,72 @@ function blockCard(){
   const blocked=hasFreeAccess()&&S.block!=='none';
   if(!blocked) return '';
   const temp=S.block==='temp';
-  return `<div class="block"><div><b>${temp?'Бесплатные консультации заблокированы до 20 октября':'Бесплатные консультации заблокированы'}</b><span>Скидки сохраняются, записаться можно</span></div><button class="iconbtn" data-act="reasons" aria-label="Причины блокировки">${infoSvg('#F15D56')}</button></div>`;
+  return `<div class="block"><div><b>${temp?'Бесплатные консультации заблокированы до 20 октября включительно':'Бесплатные консультации заблокированы'}</b><span>Скидки сохраняются, записаться можно</span></div></div>`;
 }
 const eyeSvg='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.666" cy="8" r="4" fill="#344079" fill-opacity=".15"/><path d="M9.666 8a4 4 0 1 1-8 0a4 4 0 0 1 8 0ZM10.281 12C11.439 12 12.577 11.498 13.359 10.557C14.591 9.075 14.591 6.925 13.359 5.443C12.577 4.502 11.439 4 10.281 4M6.778 7.333L5.25 8.862L4.333 7.945" fill="none" stroke="#344079" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function specIco(id){
   return `<span class="ico"><svg width="24" height="24" viewBox="0 0 48 48" fill="#344079" aria-hidden="true"><path d="${ICONS[id]}"/></svg></span>`;
 }
+function availTxt(left,total){
+  return `Доступно ${left} ${pluralSess(left)} из ${total}`;
+}
 function footer(r,n){
-  if(r.blocked) return `<div class="foot"><div class="foot-row"><b>Бесплатный доступ ограничен</b><b class="foot-price">${fmt(r.paid)}</b></div>${r.disc?`<div class="owner">Со скидкой ${r.disc}% по подписке</div>`:''}</div>`;
+  if(r.benefit){
+    const b=r.benefit, badge=`<b class="foot-price">${b.badge}</b>`;
+    if(b.total!=null){
+      const pct=Math.max(2,Math.round(b.left/b.total*100));
+      const bar=`<div class="bar" role="img" aria-label="Осталось ${b.left} из ${b.total}"><i style="--w:${pct}%;--n:${n||0}"></i></div>`;
+      const meta=b.renew?`<div class="ownrow"><span>${b.renew}</span></div>`:'';
+      return `<div class="foot lim"><div class="foot-row"><b>${availTxt(b.left,b.total)}</b>${badge}</div>${bar}${meta}</div>`;
+    }
+    return `<div class="foot"><div class="foot-row"><b>Без ограничений</b>${badge}</div></div>`;
+  }
+  if(r.blocked){
+    const badge=r.disc?`<b class="foot-price">−${r.disc}%</b>`:'';
+    const meta=r.disc?`<div class="owner">Скидка по подписке сохраняется</div>`:'';
+    return `<div class="foot"><div class="foot-row"><b>Бесплатный доступ ограничен</b>${badge}</div>${meta}</div>`;
+  }
   if(r.unlim) return `<div class="foot"><div class="foot-row"><b>Без ограничений</b><b class="foot-free">${eyeSvg}Бесплатно</b></div></div>`;
-  if(!r.lim) return `<div class="foot"><div class="foot-row"><b>${r.disc?`Со скидкой ${r.disc}% по подписке`:'Полная стоимость'}</b><b class="foot-price">${fmt(r.paid)}</b></div></div>`;
+  if(!r.lim) return `<div class="foot"><div class="foot-row"><b>Без ограничений</b><b class="foot-price">−${r.disc}%</b></div></div>`;
   const ownRow=`<div class="ownrow"><span>Обновится 1 ноября</span></div>`;
   const hidden=r.lim.t==='c';
   const bar=(w)=>`<div class="bar"${w!=null?` role="img" aria-label="Осталось ${r.left} из ${r.lim.total}"`:''}>${w!=null?`<i style="--w:${w}%;--n:${n||0}"></i>`:''}</div>`;
   if(r.left===0){
-    const lab=`<b>${r.disc?`Со скидкой ${r.disc}% по подписке`:'Полная стоимость'}</b>`;
-    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row">${lab}<b class="foot-price">${fmt(r.paid)}</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит исчерпан</span><i></i><span>Обновится 1 ноября</span></div></div>`;
+    if(r.disc){
+      return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Скидка по подписке</b><b class="foot-price">−${r.disc}%</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1 ноября</span></div></div>`;
+    }
+    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Лимит исчерпан</b></div>${hidden?'':bar(null)}${ownRow}</div>`;
   }
   const then=`<b class="foot-free">${eyeSvg}Бесплатно</b>`;
   if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В пределах лимита</b>${then}</div>${ownRow}</div>`;
   const pct=Math.max(2,Math.round(r.left/r.lim.total*100));
-  return `<div class="foot lim"><div class="foot-row"><b>Доступно ${r.left} из ${r.lim.total}</b>${then}</div>${bar(pct)}${ownRow}</div>`;
+  return `<div class="foot lim"><div class="foot-row"><b>${availTxt(r.left,r.lim.total)}</b>${then}</div>${bar(pct)}${ownRow}</div>`;
 }
 function card(r,n){
   const s=r.spec;
-  return `<article class="card"><button class="card-main" data-act="catalog" data-id="${s.id}" aria-label="${s.name}, ${r.price===0?'бесплатно':fmt(r.price)}. Выбрать специалиста"><div class="card-top">${specIco(s.id)}<span class="card-name">${s.name}</span>${chev}</div></button>${footer(r,n)}</article>`;
+  return `<article class="card"><div class="card-main"><div class="card-top">${specIco(s.id)}<span class="card-name">${s.name}</span></div></div>${footer(r,n)}</article>`;
 }
 function poolFootHTML(group,n){
-  const r=group[0], hidden=r.lim.t==='c';
+  const r=group[0];
+  if(r.benefit){
+    const b=r.benefit, badge=`<b class="foot-price">${b.badge}</b>`;
+    const pct=Math.max(2,Math.round(b.left/b.total*100));
+    const bar=`<div class="bar" role="img" aria-label="Осталось ${b.left} из ${b.total}"><i style="--w:${pct}%;--n:${n||0}"></i></div>`;
+    const meta=b.renew?`<div class="ownrow"><span>${b.renew}</span></div>`:'';
+    return `<div class="foot lim"><div class="foot-row"><b>${availTxt(b.left,b.total)}</b>${badge}</div>${bar}${meta}</div>`;
+  }
+  const hidden=r.lim.t==='c';
   const ownRow=`<div class="ownrow"><span>Обновится 1 ноября</span></div>`;
   const bar=(w)=>`<div class="bar" role="img" aria-label="Осталось ${r.left} из ${r.lim.total}"><i style="--w:${w}%;--n:${n||0}"></i></div>`;
   const badge=`<b class="foot-free">${eyeSvg}Бесплатно</b>`;
   if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В пределах лимита</b>${badge}</div>${ownRow}</div>`;
   const pct=Math.max(2,Math.round(r.left/r.lim.total*100));
-  return `<div class="foot lim"><div class="foot-row"><b>Доступно ${r.left} из ${r.lim.total}</b>${badge}</div>${bar(pct)}${ownRow}</div>`;
+  return `<div class="foot lim"><div class="foot-row"><b>${availTxt(r.left,r.lim.total)}</b>${badge}</div>${bar(pct)}${ownRow}</div>`;
 }
 function poolCard(group,n){
   const rows=group.map(r=>{
     const s=r.spec;
-    return `<button class="pool-item" data-act="catalog" data-id="${s.id}" aria-label="${s.name}, бесплатно. Выбрать специалиста">${specIco(s.id)}<span class="card-name">${s.name}</span>${chev}</button>`;
+    return `<div class="pool-item">${specIco(s.id)}<span class="card-name">${s.name}</span></div>`;
   }).join('');
   return `<article class="card pool-card"><div class="pool-list">${rows}</div>${poolFootHTML(group,n)}</article>`;
 }
@@ -423,11 +468,11 @@ function renderCards(){
   const rows=list(), out=[], seen=new Set();
   let idx=0;
   for(const r of rows){
-    if(r.lim&&r.lim.pool&&r.free){
-      const key=r.lim.pool;
-      if(seen.has(key)) continue;
-      seen.add(key);
-      const group=rows.filter(x=>x.lim&&x.lim.pool===key&&x.free);
+    const pKey=(r.lim&&r.lim.pool&&r.free)?r.lim.pool:(r.benefit&&r.benefit.pool?r.benefit.pool:null);
+    if(pKey){
+      if(seen.has(pKey)) continue;
+      seen.add(pKey);
+      const group=rows.filter(x=>((x.lim&&x.lim.pool===pKey&&x.free)||(x.benefit&&x.benefit.pool===pKey)));
       if(group.length>1){
         out.push(poolCard(group,idx));
         idx++;
@@ -542,10 +587,11 @@ function renderPanel(){
     sub+=seg('disc',{title:'Скидки на остальные',list:[[1,'Есть'],[0,'Нет']]});
     sub+=seg('block',{title:'Блокировка бесплатного доступа',list:[['none','Нет'],['temp','Временная'],['perm','Постоянная']]});
   }else{
-    sub='<p class="subnote">Бесплатных консультаций нет — только скидки и полная стоимость.</p>';
+    sub+=seg('pool',{title:'Распределение лимита',list:[[1,'Один на специальности'],[0,'Свой на каждую']]});
+    sub+='<p class="subnote" style="margin-top:8px">Лимитированные и безлимитные скидки в %, в ₽ и фиксированные спеццены по подписке.</p>';
   }
   $('#controls').innerHTML=
-   seg('type',{title:'Тип подписки',list:[['corp','Общий лимит'],['pers','Личный лимит'],['unlim','Без ограничений'],['disc','Только скидки']]},'grid2')+
+   seg('type',{title:'Тип подписки',list:[['corp','Общий лимит'],['pers','Личный лимит'],['unlim','Без ограничений'],['disc','Скидки и спеццены']]},'grid2')+
    `<div class="subbox">${sub}</div>`+
    seg('screen',{title:'Экран',list:[['ok','Обычный'],['loading','Загрузка'],['error','Ошибка']]})+
    ONB.panelBtn();
@@ -601,7 +647,7 @@ const ONB=(()=>{
   const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
   const PARAS=[
     'Если несколько специалистов делят один лимит, они объединены в общую карточку. Внизу видно, доступны ли бесплатные консультации и когда обновится лимит.',
-    'Цена в карточке указана уже со скидкой, если она есть по вашей подписке.'
+    'В бейдже указаны условия по подписке: бесплатные сессии, скидка или спеццена.'
   ];
   function html(){
     return `<div class="intro" role="group" aria-label="Как устроен раздел"><span class="onb-sr" id="sheetTitle">Как устроен раздел</span>`+
