@@ -429,7 +429,7 @@ function footer(r,n){
     if(r.disc){
       return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Скидка по подписке</b><b class="foot-price">−${r.disc}%</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1 ноября</span></div></div>`;
     }
-    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Лимит исчерпан</b></div>${hidden?'':bar(null)}${ownRow}</div>`;
+    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Лимит исчерпан</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1 ноября</span></div></div>`;
   }
   const then=`<b class="foot-free">${eyeSvg}Бесплатно</b>`;
   if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В пределах лимита</b>${then}</div>${ownRow}</div>`;
