@@ -20,23 +20,24 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 /*DATA*/
 const $=s=>document.querySelector(s);
 const ico=n=>{const sp=SPECS.find(x=>x.name===n);return `<span class="ico"><svg width="24" height="24" viewBox="0 0 48 48" fill="#344079"><path d="${ICONS[sp.id]}"/></svg></span>`};
-const rowHTML=n=>`<div class="card-main"><div class="card-top">${ico(n)}<span class="card-name">${n}</span>${chev}</div></div>`;
+const rowHTML=n=>`<div class="card-main"><div class="card-top">${ico(n)}<span class="card-name">${n}</span></div></div>`;
+const pluralSess=n=>{const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return 'сессий';if(b===1)return 'сессия';if(b>=2&&b<=4)return 'сессии';return 'сессий'};
 const limFoot=(left,total,withId)=>{
   const pct=Math.round(left/total*100);
-  return `<div class="foot lim"><div class="foot-row"><b>Доступно ${left} из ${total}</b><b class="foot-free">${eyeSvg}Бесплатно</b></div><div class="bar"${withId?' id="bar"':''}><i${withId?' id="barfill"':''} style="--w:${pct}%;animation:none;width:${pct}%"></i></div><div class="ownrow"><span>Обновится 1 ноября</span></div></div>`;
+  return `<div class="foot lim"><div class="foot-row"><b>Доступно ${left}\u00A0${pluralSess(left)} из\u00A0${total}</b><b class="foot-free">${eyeSvg}Бесплатно</b></div><div class="bar"${withId?' id="bar"':''}><i${withId?' id="barfill"':''} style="--w:${pct}%;animation:none;width:${pct}%"></i></div><div class="ownrow"><span>Обновится 1\u00A0ноября</span></div></div>`;
 };
-const priceFoot=(txt,price,id)=>`<div class="foot"><div class="foot-row"><b>${txt}</b><b class="foot-price"${id?` id="${id}"`:''}>${price}</b></div></div>`;
+const discFoot=(txt,badge,id)=>`<div class="foot"><div class="foot-row"><b>${txt}</b><b class="foot-price"${id?` id="${id}"`:''}>${badge}</b></div></div>`;
 
 $('#cam').innerHTML=
- `<div class="heading"><h2>Включено в подписку</h2><p>Действует до 31 декабря 2026</p></div>`+
+ `<div class="heading"><h2>Включено в\u00A0подписку</h2><p>Действует до\u00A031\u00A0декабря 2026</p></div>`+
  `<div class="cards">`+
    `<div class="merge-group" id="mg">`+
      `<article class="merge-card" id="mc1">${rowHTML('Психолог')}<div class="merge-foot-wrap" id="mf1">${limFoot(2,3,true)}</div></article>`+
      `<article class="merge-card" id="mc2">${rowHTML('Коуч')}<div class="merge-foot-wrap" id="mf2">${limFoot(1,2,false)}</div></article>`+
      `<article class="merge-card" id="mc3">${rowHTML('Психотерапевт')}${limFoot(2,3,false)}</article>`+
    `</div>`+
-   `<article class="card" id="jur">${rowHTML('Юрист')}${priceFoot('Со скидкой 10% по подписке','2\u202F700\u202F₽','chip')}</article>`+
-   `<article class="card">${rowHTML('Нутрициолог')}${priceFoot('Полная стоимость','3\u202F000\u202F₽')}</article>`+
+   `<article class="card" id="jur">${rowHTML('Юрист')}${discFoot('Без ограничений','Скидка\u00A010%','chip')}</article>`+
+   `<article class="card">${rowHTML('Финансовый эксперт')}${discFoot('Без ограничений','Скидка\u00A020%')}</article>`+
  `</div>`;
 
 const cam=$('#cam'),mg=$('#mg'),mc1=$('#mc1'),mc2=$('#mc2'),mc3=$('#mc3'),mf1=$('#mf1'),mf2=$('#mf2');
@@ -72,10 +73,8 @@ function measure(){
   cam.style.transform='none';
   mf1.style.height='auto'; mf2.style.height='auto';
   FOOT_H=mf1.getBoundingClientRect().height;
-  // сначала измеряем шкалу и цену в разделённом состоянии (m = 0)
   applyMerge(0);
   const b=rel($('#bar')), c=rel($('#chip'));
-  // затем измеряем центр собранной тройной карточки (m = 1)
   applyMerge(1);
   const g=rel(mg);
   T={
@@ -93,7 +92,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 
 /* 8.4 сек:
    1) 0.0–2.4s: общий план → динамичный зум на жёлтую шкалу (Психолог)
-   2) 2.4–4.5s: динамичный зум на цену со скидкой (Юрист)
+   2) 2.4–4.5s: динамичный зум на бейдж «Скидка 10%» (Юрист)
    3) 4.5–7.6s: отъезд на общий план → 3 карточки плавно собираются в общую тройную (общий лимит) + пауза
    4) 7.6–8.4s: мягкое возвращение к старту цикла */
 const END=8.4;
@@ -105,9 +104,9 @@ function keys(){
    // 1. Зум на жёлтую шкалу + пролёт к «Бесплатно»
    {t:1.05,s:1.28,P:[152,T.b.cy-4],S:[171.5,124]},
    {t:2.40,s:1.28,P:[224,T.b.cy-4],S:[171.5,124]},
-   // 2. Зум на цену со скидкой 2 700 ₽
-   {t:3.10,s:1.42,P:[222,T.c.cy-8],S:[171.5,126]},
-   {t:4.50,s:1.42,P:[222,T.c.cy-8],S:[171.5,126]},
+   // 2. Зум на бейдж «Скидка 10%»
+   {t:3.10,s:1.42,P:[218,T.c.cy-8],S:[171.5,126]},
+   {t:4.50,s:1.42,P:[218,T.c.cy-8],S:[171.5,126]},
    // 3. Отъезд на общий план (отдельные карточки) → сборка в тройную карточку
    {t:5.25,s:.74,P:[187,195],S:[171.5,128]},
    {t:5.45,s:.74,P:[187,195],S:[171.5,128]},
@@ -128,7 +127,6 @@ function camAt(t){
 }
 
 function setT(t){
-  // 0..5.45 — отдельные карточки; 5.45..6.50 — сборка в общую тройную; 7.55..8.25 — обратно к старту
   let m;
   if(t<5.45) m=0;
   else if(t<6.50) m=ease(clamp((t-5.45)/1.05));
@@ -140,14 +138,12 @@ function setT(t){
   const c=camAt(t);
   cam.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`;
 
-  // жёлтая шкала заполняется во время первого зума
   const f=$('#barfill');
   if(f){
     const full=parseFloat(f.style.getPropertyValue('--w'));
     f.style.width=(t<0.95?full:full*easeOut(clamp((t-1.05)/1.05)))+'%';
   }
 
-  // акцентный импульс на бейдже цены во время второго зума
   const chip=$('#chip');
   if(chip){
     const p=clamp((t-3.20)/.65);
