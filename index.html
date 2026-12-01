@@ -310,18 +310,18 @@ const FREE_IDS=['psy','coach','ther'];
 const DISC_MAP={psy:10,coach:25,ther:0,law:10,fin:20,nut:0};
 /* Сценарий «Скидки и спеццены» (включая лимитированные скидки в %, в ₽ и фикс-цену) */
 const BENEFIT_ONLY_SEP={
-  psy:{badge:'Скидка 20%',left:4,total:5,renew:'Обновится 1 ноября',pool:null},
-  coach:{badge:'Скидка 1\u202F000\u202F₽',left:7,total:10,renew:'Обновится 1 ноября',pool:null},
-  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На весь срок подписки',pool:null},
-  law:{badge:'Скидка 10%',left:null,total:null,renew:null,pool:null},
-  fin:{badge:'Скидка 1\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
+  psy:{badge:'Скидка\u00A020%',left:4,total:5,renew:'Обновится 1\u00A0ноября',pool:null},
+  coach:{badge:'Скидка\u00A01\u202F000\u202F₽',left:7,total:10,renew:'Обновится 1\u00A0ноября',pool:null},
+  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На\u00A0весь срок подписки',pool:null},
+  law:{badge:'Скидка\u00A010%',left:null,total:null,renew:null,pool:null},
+  fin:{badge:'Скидка\u00A01\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
 };
 const BENEFIT_ONLY_POOL={
-  psy:{badge:'Скидка 20%',left:4,total:5,renew:'Обновится 1 ноября',pool:'disc-main'},
-  coach:{badge:'Скидка 20%',left:4,total:5,renew:'Обновится 1 ноября',pool:'disc-main'},
-  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На весь срок подписки',pool:null},
-  law:{badge:'Скидка 10%',left:null,total:null,renew:null,pool:null},
-  fin:{badge:'Скидка 1\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
+  psy:{badge:'Скидка\u00A020%',left:4,total:5,renew:'Обновится 1\u00A0ноября',pool:'disc-main'},
+  coach:{badge:'Скидка\u00A020%',left:4,total:5,renew:'Обновится 1\u00A0ноября',pool:'disc-main'},
+  ther:{badge:'3\u202F000\u202F₽',left:2,total:2,renew:'На\u00A0весь срок подписки',pool:null},
+  law:{badge:'Скидка\u00A010%',left:null,total:null,renew:null,pool:null},
+  fin:{badge:'Скидка\u00A01\u202F000\u202F₽',left:null,total:null,renew:null,pool:null}
 };
 const PERS_SEP={psy:{left:2,total:3},coach:{left:1,total:2},ther:{left:1,total:2}};
 const DEFAULT={type:'corp',pool:1,disc:1,out:0,block:'none',screen:'ok'};
@@ -395,14 +395,14 @@ function blockCard(){
   const blocked=hasFreeAccess()&&S.block!=='none';
   if(!blocked) return '';
   const temp=S.block==='temp';
-  return `<div class="block"><div><b>${temp?'Бесплатные сессии заблокированы до 20 октября включительно':'Бесплатные сессии заблокированы'}</b><span>Скидки сохраняются, записаться можно</span></div></div>`;
+  return `<div class="block"><div><b>${temp?'Бесплатные сессии заблокированы до\u00A020\u00A0октября включительно':'Бесплатные сессии заблокированы'}</b><span>Скидки сохраняются, записаться можно</span></div></div>`;
 }
 const eyeSvg='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.666" cy="8" r="4" fill="#344079" fill-opacity=".15"/><path d="M9.666 8a4 4 0 1 1-8 0a4 4 0 0 1 8 0ZM10.281 12C11.439 12 12.577 11.498 13.359 10.557C14.591 9.075 14.591 6.925 13.359 5.443C12.577 4.502 11.439 4 10.281 4M6.778 7.333L5.25 8.862L4.333 7.945" fill="none" stroke="#344079" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function specIco(id){
   return `<span class="ico"><svg width="24" height="24" viewBox="0 0 48 48" fill="#344079" aria-hidden="true"><path d="${ICONS[id]}"/></svg></span>`;
 }
 function availTxt(left,total){
-  return `Доступно ${left} ${pluralSess(left)} из ${total}`;
+  return `Доступно ${left}\u00A0${pluralSess(left)} из\u00A0${total}`;
 }
 function footer(r,n){
   if(r.benefit){
@@ -416,23 +416,23 @@ function footer(r,n){
     return `<div class="foot"><div class="foot-row"><b>Без ограничений</b>${badge}</div></div>`;
   }
   if(r.blocked){
-    const badge=r.disc?`<b class="foot-price">Скидка ${r.disc}%</b>`:'';
-    const meta=r.disc?`<div class="owner">Скидка по подписке сохраняется</div>`:'';
+    const badge=r.disc?`<b class="foot-price">Скидка\u00A0${r.disc}%</b>`:'';
+    const meta=r.disc?`<div class="owner">Скидка по\u00A0подписке сохраняется</div>`:'';
     return `<div class="foot"><div class="foot-row"><b>Бесплатный доступ заблокирован</b>${badge}</div>${meta}</div>`;
   }
   if(r.unlim) return `<div class="foot"><div class="foot-row"><b>Без ограничений</b><b class="foot-free">${eyeSvg}Бесплатно</b></div></div>`;
-  if(!r.lim) return `<div class="foot"><div class="foot-row"><b>Без ограничений</b><b class="foot-price">Скидка ${r.disc}%</b></div></div>`;
-  const ownRow=`<div class="ownrow"><span>Обновится 1 ноября</span></div>`;
+  if(!r.lim) return `<div class="foot"><div class="foot-row"><b>Без ограничений</b><b class="foot-price">Скидка\u00A0${r.disc}%</b></div></div>`;
+  const ownRow=`<div class="ownrow"><span>Обновится 1\u00A0ноября</span></div>`;
   const hidden=r.lim.t==='c';
   const bar=(w)=>`<div class="bar"${w!=null?` role="img" aria-label="Осталось ${r.left} из ${r.lim.total}"`:''}>${w!=null?`<i style="--w:${w}%;--n:${n||0}"></i>`:''}</div>`;
   if(r.left===0){
     if(r.disc){
-      return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Скидка по подписке</b><b class="foot-price">Скидка ${r.disc}%</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1 ноября</span></div></div>`;
+      return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Скидка по\u00A0подписке</b><b class="foot-price">Скидка\u00A0${r.disc}%</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1\u00A0ноября</span></div></div>`;
     }
-    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Лимит исчерпан</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1 ноября</span></div></div>`;
+    return `<div class="foot lim${hidden?' compact':''}"><div class="foot-row"><b>Лимит исчерпан</b></div>${hidden?'':bar(null)}<div class="ownrow"><span>Лимит бесплатных обновится 1\u00A0ноября</span></div></div>`;
   }
   const then=`<b class="foot-free">${eyeSvg}Бесплатно</b>`;
-  if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В пределах лимита</b>${then}</div>${ownRow}</div>`;
+  if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В\u00A0пределах лимита</b>${then}</div>${ownRow}</div>`;
   const pct=Math.max(2,Math.round(r.left/r.lim.total*100));
   return `<div class="foot lim"><div class="foot-row"><b>${availTxt(r.left,r.lim.total)}</b>${then}</div>${bar(pct)}${ownRow}</div>`;
 }
@@ -450,10 +450,10 @@ function poolFootHTML(group,n){
     return `<div class="foot lim"><div class="foot-row"><b>${availTxt(b.left,b.total)}</b>${badge}</div>${bar}${meta}</div>`;
   }
   const hidden=r.lim.t==='c';
-  const ownRow=`<div class="ownrow"><span>Обновится 1 ноября</span></div>`;
+  const ownRow=`<div class="ownrow"><span>Обновится 1\u00A0ноября</span></div>`;
   const bar=(w)=>`<div class="bar" role="img" aria-label="Осталось ${r.left} из ${r.lim.total}"><i style="--w:${w}%;--n:${n||0}"></i></div>`;
   const badge=`<b class="foot-free">${eyeSvg}Бесплатно</b>`;
-  if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В пределах лимита</b>${badge}</div>${ownRow}</div>`;
+  if(hidden) return `<div class="foot lim compact"><div class="foot-row"><b>В\u00A0пределах лимита</b>${badge}</div>${ownRow}</div>`;
   const pct=Math.max(2,Math.round(r.left/r.lim.total*100));
   return `<div class="foot lim"><div class="foot-row"><b>${availTxt(r.left,r.lim.total)}</b>${badge}</div>${bar(pct)}${ownRow}</div>`;
 }
@@ -485,7 +485,7 @@ function renderCards(){
   return out.join('');
 }
 function mainScreen(){
-  return `<div class="page">`+appbar('Моя подписка',false)+`${blockCard()}<div class="heading"><h2>Включено в подписку</h2><p>Действует до 31 декабря 2026</p></div><div class="cards">${renderCards()}</div></div>`;
+  return `<div class="page">`+appbar('Моя подписка',false)+`${blockCard()}<div class="heading"><h2>Включено в\u00A0подписку</h2><p>Действует до\u00A031\u00A0декабря 2026</p></div><div class="cards">${renderCards()}</div></div>`;
 }
 function loadingScreen(){
   const top='<div class="sk-top"><div class="sk" style="width:40px;height:40px;border-radius:12px;flex:0 0 40px"></div><div class="sk" style="flex:1;max-width:150px;height:18px"></div></div>';
@@ -495,7 +495,7 @@ function loadingScreen(){
   return appbar('Моя подписка',false)+`<div class="heading"><div class="sk" style="width:240px;height:26px"></div><div class="sk" style="width:180px;height:14px;margin-top:8px"></div></div><div class="cards" role="status" aria-label="Загружаем подписку">${c(lim)+c(lim)+c(lim)+c(one)+c(one)+c(one)}</div>`;
 }
 function errorScreen(){
-  return appbar('Моя подписка',false)+`<div class="errstate" role="alert"><img src="img/something-happened.png" alt="" width="180" height="180"><div class="txt"><div><h2>Что-то пошло не так</h2><p>Нам не удалось загрузить экран, пожалуйста, попробуйте еще раз</p></div><button type="button" class="retry" data-act="retry">Обновить экран</button></div></div>`;
+  return appbar('Моя подписка',false)+`<div class="errstate" role="alert"><img src="img/something-happened.png" alt="" width="180" height="180"><div class="txt"><div><h2>Что-то пошло не\u00A0так</h2><p>Нам не\u00A0удалось загрузить экран, пожалуйста, попробуйте ещё раз</p></div><button type="button" class="retry" data-act="retry">Обновить экран</button></div></div>`;
 }
 const SPECIALISTS=[
  {name:'Сидоренко Олег Игоревич',ava:'img/spec-2.png',slot:'Запись на завтра с 15:00',today:false,rating:'4.9',reviews:null,exp:'Стаж 8 лет'},
@@ -646,8 +646,8 @@ const ONB=(()=>{
   const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
   const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
   const PARAS=[
-    'Если несколько специалистов делят один лимит, они объединены в общую карточку. Внизу видно, доступны ли бесплатные сессии и когда обновится лимит.',
-    'В бейдже указаны условия по подписке: бесплатные сессии, скидка или спеццена.'
+    'Если несколько специалистов делят один лимит, они объединены в\u00A0общую карточку. Внизу видно, доступны\u00A0ли бесплатные сессии и\u00A0когда обновится лимит.',
+    'В\u00A0бейдже указаны условия по\u00A0подписке: бесплатные сессии, скидка или спеццена.'
   ];
   function html(){
     return `<div class="intro" role="group" aria-label="Как устроен раздел"><span class="onb-sr" id="sheetTitle">Как устроен раздел</span>`+
